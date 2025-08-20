@@ -1,10 +1,10 @@
 # DocFly - AI GitHub README Generator 🚀
 
-Generate professional GitHub READMEs with AI power - **Optimized for Google Cloud Free Tier**
+Generate professional GitHub READMEs with AI power - **Deploy FREE on Vercel**
 
-[![Deploy Status](https://img.shields.io/badge/deploy-ready-green.svg)](.) 
-[![Free Tier](https://img.shields.io/badge/cost-free%20tier-blue.svg)](docs/FREE_TIER_GUIDE.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/docfly)
+[![Free Hosting](https://img.shields.io/badge/hosting-free-green.svg)](docs/VERCEL_DEPLOYMENT.md)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## ✨ Features
 
@@ -13,35 +13,38 @@ Generate professional GitHub READMEs with AI power - **Optimized for Google Clou
 - 📊 **Smart Analysis**: Analyzes your repository structure and dependencies
 - 🎨 **Rich Formatting**: Beautiful Markdown with badges, tables, and code blocks
 - 🔄 **Section Regeneration**: Edit and regenerate specific sections
-- 💰 **Free Tier Optimized**: Designed to run completely free on Google Cloud
-- ⚡ **Fast Deployment**: One-command deployment to Firebase + Cloud Run
+- 💰 **100% Free Hosting**: Deploy on Vercel with zero cost
+- ⚡ **Instant Deploy**: One-click deployment from GitHub
+
+## 🚀 Quick Deploy (30 seconds)
+
+### Option 1: One-Click Deploy
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/docfly)
+
+### Option 2: Manual Deploy
+1. **Fork this repository**
+2. **Push to your GitHub**
+3. **Connect to Vercel**
+4. **Add environment variables**
+5. **Deploy!**
+
+[📖 Detailed deployment guide](docs/VERCEL_DEPLOYMENT.md)
 
 ## 🏗️ Project Structure
 
 ```
 DocFly/
-├── 📁 app/                    # Main application
-│   ├── app.py                 # Flask application
-│   ├── readme_generator.py    # Core README generation logic
-│   └── config.yaml           # Configuration settings
-├── 📁 templates/             # HTML templates
-│   └── index.html            # Main web interface
-├── 📁 static/               # Static assets
-│   ├── style.css            # Application styles
-│   ├── script.js            # Frontend JavaScript
-│   └── ...                  # Other assets
-├── 📁 deployment/           # Deployment configuration
-│   ├── deploy-free-tier.ps1 # Free tier deployment script
-│   ├── cloudbuild.yaml      # Cloud Build configuration
-│   ├── Dockerfile           # Container configuration
-│   └── main.py             # Cloud Run entry point
-├── 📁 docs/                 # Documentation
-│   └── FREE_TIER_GUIDE.md   # Free tier usage guide
-├── 📁 public/              # Firebase hosting public files
-│   └── 404.html            # Custom 404 page
-├── .env.example             # Environment variables template
-├── firebase.json            # Firebase configuration
-└── requirements.txt         # Python dependencies
+├── app.py                   # Main Flask application
+├── readme_generator.py      # Core README generation logic
+├── config.yaml             # Configuration settings
+├── requirements.txt        # Python dependencies
+├── vercel.json             # Vercel deployment config
+├── Procfile                # Process configuration
+├── templates/              # HTML templates
+│   └── index.html          # Web interface
+├── static/                 # CSS, JavaScript, assets
+└── docs/                   # Documentation
+    └── VERCEL_DEPLOYMENT.md # Deployment guide
 ```
 
 ## 🚀 Quick Start
@@ -66,169 +69,72 @@ cp .env.example .env
 .\deployment\deploy-free-tier.ps1
 ```
 
-## 💰 Free Tier Benefits
-
-✅ **$0/month** for typical usage  
-✅ **Firebase Hosting**: 10 GB storage, 360 MB/day transfer  
-✅ **Cloud Run**: 2M requests/month, 180K vCPU-seconds  
-✅ **Cloud Build**: 120 build-minutes/day  
-✅ **SSL Certificate**: Automatic and free  
-✅ **Custom Domain**: Supported  
-
-Perfect for personal projects, portfolios, and small business tools!
-
-## 🔧 Configuration
-
-### Environment Variables
+##  Configuration
 
 Create `.env` file with your API keys:
 
-```bash
+```env
 # GitHub API (for private repos)
 GITHUB_TOKEN=your_github_token
 
 # AI Provider (choose one or more)
 OPENROUTER_API_KEY=your_openrouter_key      # Recommended - has free models
 OPENAI_API_KEY=your_openai_key
-ANTHROPIC_API_KEY=your_anthropic_key
-GOOGLE_AI_API_KEY=your_google_ai_key
-
-# App Configuration
 FLASK_ENV=production
-PORT=8080
 ```
 
-### AI Providers
+## � Local Development
 
-| Provider | Free Tier | Best For |
-|----------|-----------|----------|
-| OpenRouter | ✅ Free models available | Getting started |
-| OpenAI | ❌ Paid only | High quality |
-| Anthropic | ❌ Paid only | Advanced reasoning |
-| Google AI | ✅ Gemini free tier | Good balance |
-
-## 📊 Usage & Monitoring
-
-### Check Your Usage
-- **Firebase Console**: [console.firebase.google.com](https://console.firebase.google.com)
-- **Cloud Run Metrics**: [console.cloud.google.com/run](https://console.cloud.google.com/run)
-- **Billing Dashboard**: [console.cloud.google.com/billing](https://console.cloud.google.com/billing)
-
-### Free Tier Limits
-- **Requests**: 2M/month (66K/day)
-- **Build Time**: 120 minutes/day
-- **Storage**: 10 GB Firebase + 0.5 GB Container Registry
-- **Transfer**: 1 GB/month egress + 360 MB/day Firebase
-
-## 🛠️ Development
-
-### Local Development
-```powershell
+```bash
 # Install dependencies
 pip install -r requirements.txt
 
 # Copy environment file
 cp .env.example .env
+# Edit .env with your API keys
 
 # Run locally
 python app.py
 ```
 
-### Testing
-```powershell
-# Test with sample repository
-curl -X POST http://localhost:5001/api/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"repo_url": "https://github.com/octocat/Hello-World"}'
-```
+Visit: `http://localhost:5001`
 
 ## 📚 Documentation
 
-- [Free Tier Usage Guide](docs/FREE_TIER_GUIDE.md) - Detailed free tier information
-- [API Documentation](#api-endpoints) - REST API reference
-- [Deployment Guide](#deployment) - Step-by-step deployment
+- [Vercel Deployment Guide](docs/VERCEL_DEPLOYMENT.md) - Complete deployment instructions
+- [Get API Keys](#api-keys) - Where to get your API keys
 
-## 🔀 API Endpoints
+## � API Keys
 
-### Analyze Repository
-```http
-POST /api/analyze
-Content-Type: application/json
+### GitHub Token
+- Go to: [GitHub Settings → Tokens](https://github.com/settings/tokens)
+- Create new token with `repo` access
 
-{
-  "repo_url": "https://github.com/user/repo",
-  "github_token": "optional_token"
-}
-```
+### OpenRouter API Key (Recommended)
+- Go to: [OpenRouter Keys](https://openrouter.ai/keys)
+- Sign up and get free API key
+- Has free AI models available
 
-### Generate README
-```http
-POST /api/generate_full
-Content-Type: application/json
+## 🎯 Features
 
-{
-  "analysis": {...},
-  "repo_contents": {...},
-  "ai_provider": "openrouter",
-  "ai_model": "meta-llama/llama-3.2-3b-instruct:free"
-}
-```
-
-### Regenerate Section
-```http
-POST /api/regenerate_section
-Content-Type: application/json
-
-{
-  "section_heading": "Installation",
-  "section_content": "current content...",
-  "ai_provider": "openrouter"
-}
-```
-
-## 🚀 Deployment Options
-
-### Free Tier (Recommended)
-```powershell
-.\deployment\deploy-free-tier.ps1
-```
-
-### Manual Deployment
-```powershell
-# Build and deploy
-gcloud builds submit --config deployment/cloudbuild.yaml .
-
-# Deploy Firebase
-firebase deploy --only hosting
-```
+- ✅ **Multiple AI Providers**: OpenRouter, OpenAI, Anthropic
+- ✅ **Smart Repository Analysis**
+- ✅ **Beautiful Markdown Generation**
+- ✅ **Section-by-Section Editing**
+- ✅ **Free Hosting on Vercel**
+- ✅ **Responsive Web Interface**
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- OpenAI, Anthropic, and Google for AI APIs
-- Google Cloud for generous free tier
-- Firebase for free hosting
-- GitHub for inspiration
-
-## 🆘 Support
-
-- 📖 [Documentation](docs/)
-- 🐛 [Issues](https://github.com/your-username/docfly/issues)
-- 💬 [Discussions](https://github.com/your-username/docfly/discussions)
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-**Made with ❤️ for developers who love great documentation**
-
-🌟 **Star this repo if it helps you create better READMEs!**
+**⭐ Star this repo if it helps you create better READMEs!**
