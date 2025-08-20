@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>{{ seo_title or 'AI GitHub README Generator' }}</title>
+        <meta name="description" content="{{ seo_description or 'Generate, refine, and preview professional GitHub READMEs with AI. Supports sections, badges, code blocks, and instant HTML preview.' }}">
+        <meta name="keywords" content="GitHub README generator, AI README, markdown preview, README template, open source documentation, README preview, Flask app">
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+        <link rel="canonical" href="{{ (canonical_base or request.url_root).rstrip('/') }}/">
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ seo_site_name or 'AI GitHub README Generator' }}">
+        <meta property="og:title" content="{{ seo_title or 'AI GitHub README Generator' }}">
+        <meta property="og:description" content="{{ seo_description or 'Generate and preview a great README in seconds.' }}">
+        <meta property="og:url" content="{{ request.url_root }}">
+        <meta property="og:image" content="{{ url_for('static', filename='og-image.png', _external=True) }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ seo_title or 'AI GitHub README Generator' }}">
+        <meta name="twitter:description" content="{{ seo_description or 'Generate and preview a great README in seconds.' }}">
+        <meta name="twitter:image" content="{{ url_for('static', filename='og-image.png', _external=True) }}">
+
+        <!-- Favicons -->
+        <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon-32.png') }}" sizes="32x32">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon-192.png') }}" sizes="192x192">
+        <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" sizes="180x180">
+        <meta name="theme-color" content="#0ea5e9">
+
+        <!-- Performance hints -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style-enhancements.css') }}">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+
+        <!-- JSON-LD Structured Data -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "{{ seo_site_name or 'AI GitHub README Generator' }}",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "description": "{{ seo_description or 'Generate and preview GitHub READMEs with AI.' }}",
+            "url": "{{ request.url_root }}",
+            "image": "{{ url_for('static', filename='og-image.png', _external=True) }}"
+        }
+        </script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-particles"></div>
+        
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i class="fas fa-robot"></i>
+                    Next-Gen AI Documentation
+                </div>
+                
+                <h1 class="hero-title">
+                    <i class="fab fa-github"></i>
+                    AI-Powered<br>
+                    <span class="gradient-text">README</span> Generator
+                </h1>
+                
+                <p class="hero-description">
+                    Transform your repositories with cutting-edge artificial intelligence. 
+                    Generate professional, comprehensive documentation in seconds 
+                    with our advanced AI models including GPT-4, Claude, and more.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;30s</div>
+                        <div class="stat-label">Generation</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">AI Models</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn-hero-primary" onclick="scrollToGenerator()">
+                        <i class="fas fa-rocket"></i>
+                        Launch Generator
+                    </button>
+                    <button class="btn-hero-secondary">
+                        <i class="fas fa-play"></i>
+                        View Demo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <div class="window-title">README.md - AI Generated</div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line">
+                            <span class="code-symbol">#</span> 
+                            <span class="code-emoji">🚀</span> 
+                            <span class="code-text">Revolutionary AI Project</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-text">Next-generation machine learning platform</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-symbol">##</span> 
+                            <span class="code-emoji">🔮</span> 
+                            <span class="code-feature">AI Features</span>
+                        </div>
+                        <div class="code-line code-indent">
+                            <span class="code-symbol">-</span> 
+                            <span class="code-text">Neural network optimization</span>
+                        </div>
+                        <div class="code-line code-indent">
+                            <span class="code-symbol">-</span> 
+                            <span class="code-text">Real-time data processing</span>
+                        </div>
+                        <div class="code-line code-indent">
+                            <span class="code-symbol">-</span> 
+                            <span class="code-text">Advanced pattern recognition</span>
+                        </div>
+                        <div class="code-line code-indent">
+                            <span class="code-symbol">-</span> 
+                            <span class="code-text">Quantum computing ready</span>
+                        </div>
+                        <div class="code-cursor">|</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- Main Generator Section -->
+    <div class="container" id="generator-section">
+        <header class="generator-header">
+            <h2><i class="fab fa-github"></i> Generate Your README</h2>
+            <p>Choose your AI provider and repository to get started</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-file-code"></i> Generate a README</h2>
+                </div>
+                <div class="card-body">
+                    <form id="readme-form">
+                        <div class="form-group">
+                            <label for="repo_url"><i class="fab fa-github"></i> GitHub Repository URL</label>
+                            <div class="input-wrapper">
+                                <input type="url" id="repo_url" name="repo_url" placeholder="https://github.com/username/repository" required>
+                                <button type="button" class="paste-btn" id="paste-url" title="Paste from clipboard">
+                                    <i class="fas fa-paste"></i>
+                                </button>
+                            </div>
+                            <small class="form-hint">Enter the full URL to your GitHub repository</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ai_provider"><i class="fas fa-robot"></i> AI Provider</label>
+                            <select id="ai_provider" name="ai_provider" required>
+                                <option value="openrouter">OpenRouter (Free Models Available)</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="anthropic">Anthropic (Claude)</option>
+                                <option value="google">Google AI</option>
+                            </select>
+                            <small class="form-hint">
+                                Choose your preferred AI provider. API keys are loaded from .env file.
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ai_model"><i class="fas fa-brain"></i> AI Model</label>
+                            <select id="ai_model" name="ai_model" required>
+                                <!-- Options will be populated based on provider selection -->
+                            </select>
+                            <small class="form-hint">
+                                Select the AI model for README generation. Free models are marked.
+                            </small>
+                        </div>
+                        
+                        <button type="submit" id="generate-btn" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate README
+                        </button>
+                    </form>
+                    
+                    
+                </div>
+            </div>
+
+            <div id="progress-section" class="card hidden">
+                <div class="card-header">
+                    <h3><i class="fas fa-tasks"></i> Generation Progress</h3>
+                </div>
+                <div class="card-body">
+                    <div class="progress-container">
+                        <div class="progress-step active">
+                            <div class="progress-icon">
+                                <i class="fab fa-github"></i>
+                                <i class="fas fa-search progress-overlay"></i>
+                            </div>
+                            <span>Analyzing Repository</span>
+                            <small>Scanning files & structure</small>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-icon">
+                                <i class="fas fa-brain"></i>
+                                <i class="fas fa-magic progress-overlay"></i>
+                            </div>
+                            <span>AI Processing</span>
+                            <small>Generating content with AI</small>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-icon">
+                                <i class="fas fa-file-code"></i>
+                                <i class="fas fa-check progress-overlay"></i>
+                            </div>
+                            <span>Finalizing</span>
+                            <small>Completing README.md</small>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 33%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysis-section" class="card hidden">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> Repository Analysis</h3>
+                </div>
+                <div class="card-body">
+                    <div id="analysis-output" class="analysis-box"></div>
+                </div>
+            </div>
+
+            <div id="results-section" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="header-left">
+                            <h3><i class="fas fa-file-alt"></i> Generated README</h3>
+                        </div>
+                        <div class="header-actions hidden" id="readme-header-actions">
+                            <button id="copy-btn" class="btn-header-action copy">
+                                <i class="fas fa-copy"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button id="download-btn" class="btn-header-action download">
+                                <i class="fas fa-download"></i>
+                                <span>Download</span>
+                            </button>
+                        </div>
+                        <div id="loading-spinner" class="spinner hidden"></div>
+                    </div>
+                    <div class="card-body">
+                        <div id="error-message" class="error hidden"></div>
+                        <div class="readme-tabs">
+                            <button class="tab active" data-tab="source">Markdown Source</button>
+                            <button class="tab" data-tab="preview">Preview</button>
+                        </div>
+                        <div class="readme-content">
+                            <div id="readme-output" class="tab-content source-content active"></div>
+                            <div id="readme-preview" class="tab-content preview-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="finalize-section" class="card hidden">
+                    <!-- This section is now empty - regeneration moved to separate section -->
+                </div>
+                
+                <!-- AI-Powered Section Enhancement - Separate Section -->
+                <div id="enhancement-section" class="enhancement-container hidden">
+                    <div class="enhancement-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <div class="header-text">
+                                <h3>AI-Powered Section Enhancement</h3>
+                                <p>Select any section below to regenerate with advanced AI</p>
+                            </div>
+                        </div>
+                        <div class="ai-badge">
+                            <i class="fas fa-brain"></i>
+                            <span>GPT-4 Ready</span>
+                        </div>
+                    </div>
+                    
+                    <div class="enhancement-grid">
+                        <div class="section-card" data-section="description">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-align-left"></i>
+                                </div>
+                                <h5>Description</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Enhance project overview and purpose</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card" data-section="features">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h5>Features</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Highlight key functionalities</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card" data-section="installation">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <h5>Installation</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Improve setup instructions</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card" data-section="usage">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <h5>Usage</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Generate better usage examples</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card" data-section="contributing">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h5>Contributing</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Enhance contribution guidelines</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card" data-section="license">
+                            <div class="card-header">
+                                <div class="section-icon-wrapper">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <h5>License</h5>
+                                <div class="regenerate-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Update license information</p>
+                                <div class="progress-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <i class="fas fa-flask"></i> Flask and <i class="fas fa-robot"></i> AI</p>
+        </footer>
+    </div>
+    
+    <!-- Toast Container for Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    <script>
+        function scrollToGenerator() {
+            document.getElementById('generator-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Hero animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate hero elements on load
+            const heroElements = document.querySelectorAll('.hero-left > *');
+            heroElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+                el.classList.add('hero-animate');
+            });
+            
+            // Cursor blinking animation
+            const cursor = document.querySelector('.code-cursor');
+            if (cursor) {
+                setInterval(() => {
+                    cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
